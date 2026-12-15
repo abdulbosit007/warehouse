@@ -265,10 +265,12 @@ export default function IncomingBatches() {
         await updateBatch(openBatchSameOrigin.id, { status: "closed" });
       }
 
-      await createBatch({
+      // supabase returns a refusal instead of throwing it: show it, don't just reload
+      const { error } = await createBatch({
         created_by: userRow?.user_id ?? null,
         origin,
       });
+      if (error) throw error;
 
       await load();
     } catch (e) {
