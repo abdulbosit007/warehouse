@@ -52,7 +52,9 @@ const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
 const lastLoaded = new Map(); // locationId → loadLocation() result
 const docCache = new Map(); // ref_id → document
 
-export default function StockMonitor() {
+// allowLocation(location) → true for the locations this user may open (branch and
+// warehouse users: their own). Without it (owner) every location is listed.
+export default function StockMonitor({ allowLocation } = {}) {
   const { t } = useTranslation();
   const tm = (key, opts) => t(`ownerAnalytics.monitor.${key}`, opts);
 
@@ -77,10 +79,12 @@ export default function StockMonitor() {
       .select("id, location_name, name, kind")
       .order("kind", { ascending: true })
       .then(({ data: locs }) => {
-        const list = locs || [];
+        const list = (locs || []).filter((l) => !allowLocation || allowLocation(l));
         setLocations(list);
         setLocationId((prev) => prev || list[0]?.id || "");
       });
+    // the allowed locations don't change while the page is open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const locName = useMemo(() => {
@@ -298,7 +302,8 @@ export default function StockMonitor() {
         </div>
       </div>
 
-      <WaitingList tm={tm} locName={locName} />
+      {/* every location's waiting deliveries: owner only */}
+      {!allowLocation && <WaitingList tm={tm} locName={locName} />}
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</div>
