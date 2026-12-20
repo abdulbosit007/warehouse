@@ -13,6 +13,7 @@ import {
   Settings,
   Activity,
   BarChart2,
+  Boxes,
   BookOpen,
 } from "lucide-react";
 
@@ -41,6 +42,11 @@ export const warehouseLinks = [
     to: "/warehouse/inventory-management",
     label: "nav.inventoryManagement",
     icon: <ClipboardCheck className="w-4 h-4" />,
+  },
+  {
+    to: "/warehouse/stock-monitor",
+    label: "ownerAnalytics.monitor.title",
+    icon: <Boxes className="w-4 h-4" />,
   },
   {
     to: "/warehouse/profile",
@@ -125,6 +131,11 @@ export const branchLinks = (branchId) => {
       to: `${base}/history`,
       label: "nav.operations",
       icon: <Clock className="w-4 h-4" />,
+    },
+    {
+      to: `${base}/stock-monitor`,
+      label: "ownerAnalytics.monitor.title",
+      icon: <Boxes className="w-4 h-4" />,
     },
     {
       to: `${base}/profile`,

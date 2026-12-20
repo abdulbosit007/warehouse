@@ -33,6 +33,7 @@ import BranchBranchRequests from "../pages/branch/BranchRequests";
 import BranchHome from "../pages/branch/Home";
 import BranchAuditReview from "../pages/branch/AuditReview";
 import BranchInventoryManagement from "../pages/branch/InventoryManagement";
+import LocationStockMonitor from "../pages/LocationStockMonitor";
 
 // Shared
 import Profile from "../pages/Profile";
@@ -94,6 +95,7 @@ export default function AllRouters({ user }) {
           <Route path="stock-corrections" element={<WarehouseStockCorrections />} />
           <Route path="audit-review" element={<WarehouseAuditReview />} />
           <Route path="inventory-management" element={<WarehouseInventoryManagement />} />
+          <Route path="stock-monitor" element={<LocationStockMonitor />} />
           <Route path="batch/:id" element={<WarehouseBatchReview />} />
           <Route path="profile" element={<Profile />} />
         </Route>
@@ -115,6 +117,7 @@ export default function AllRouters({ user }) {
           <Route path="stock-corrections" element={<BranchStockCorrections />} />
           <Route path="audit-review" element={<BranchAuditReview />} />
           <Route path="inventory-management" element={<BranchInventoryManagement />} />
+          <Route path="stock-monitor" element={<LocationStockMonitor />} />
           <Route path="profile" element={<Profile />} />
         </Route>
 
@@ -134,6 +137,7 @@ export default function AllRouters({ user }) {
           <Route path="stock-corrections" element={<BranchStockCorrections />} />
           <Route path="audit-review" element={<BranchAuditReview />} />
           <Route path="inventory-management" element={<BranchInventoryManagement />} />
+          <Route path="stock-monitor" element={<LocationStockMonitor />} />
           <Route path="profile" element={<Profile />} />
         </Route>
 
