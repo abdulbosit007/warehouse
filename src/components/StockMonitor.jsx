@@ -79,9 +79,10 @@ export default function StockMonitor({ allowLocation } = {}) {
       .select("id, location_name, name, kind")
       .order("kind", { ascending: true })
       .then(({ data: locs }) => {
-        const list = (locs || []).filter((l) => !allowLocation || allowLocation(l));
-        setLocations(list);
-        setLocationId((prev) => prev || list[0]?.id || "");
+        const list = locs || [];
+        setLocations(list); // all of them: other locations' names show in the lines
+        const openable = allowLocation ? list.filter(allowLocation) : list;
+        setLocationId((prev) => prev || openable[0]?.id || "");
       });
     // the allowed locations don't change while the page is open
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -289,7 +290,9 @@ export default function StockMonitor({ allowLocation } = {}) {
               onChange={setLocationId}
               placeholder={tm("selectLocation")}
               color="blue"
-              options={locations.map((l) => ({ value: l.id, label: locLabel(l) }))}
+              options={locations
+                .filter((l) => !allowLocation || allowLocation(l))
+                .map((l) => ({ value: l.id, label: locLabel(l) }))}
             />
           </div>
           <button
