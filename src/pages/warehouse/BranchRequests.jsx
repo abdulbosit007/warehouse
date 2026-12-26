@@ -3,7 +3,7 @@
 // Same design as branch version for consistency
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { supabase } from "../../lib/supabaseClient";
-import useLiveRefresh from "../../hooks/useLiveRefresh";
+import useLiveRefresh, { rowIs } from "../../hooks/useLiveRefresh";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import { useTranslation } from "react-i18next";
 import CustomSelect from "../../components/CustomSelect";
@@ -28,7 +28,10 @@ import {
   PackageCheck,
   Filter,
   SlidersHorizontal,
+  Pencil,
 } from "lucide-react";
+import ShelfCountModal from "../../components/warehouse/ShelfCountModal";
+import { inChunks } from "../../lib/stockMonitor";
 import TransfersSection from "../../components/TransfersSection";
 import { closedRequestStatus, requestHasOpenLines, closeIfFinished } from "../../lib/saleRequestItems";
 import RequestTypeBadge from "../../components/RequestTypeBadge";
@@ -499,7 +502,7 @@ export default function BranchRequests() {
             <OutgoingTab t={t} location={selectedLocation} showToast={showToast} />
           )}
           {activeTab === "incoming" && (
-            <IncomingTab t={t} location={selectedLocation} showToast={showToast} />
+            <IncomingTab key={selectedLocation?.id} t={t} location={selectedLocation} showToast={showToast} />
           )}
           {activeTab === "history" && <HistoryTab t={t} location={selectedLocation} />}
         </div>
@@ -1470,6 +1473,48 @@ function IncomingTab({ t, location, showToast }) {
   // Live: new requests, cancellations by the requester, and changes made on other devices
   useLiveRefresh(["branch_requests", "branch_request_items"], () => loadRequests({ silent: true }));
 
+  // What the system says is on this warehouse's shelf, for the items waiting for a
+  // decision, and their counts already sent to the owner
+  const [stock, setStock] = useState(new Map()); // product id → quantity
+  const [sentCounts, setSentCounts] = useState(new Map()); // product id → counted quantity
+  const [counting, setCounting] = useState(null); // product whose shelf count is being typed
+  const stockSeq = useRef(0);
+
+  const loadStock = useCallback(async () => {
+    const ids = requests.flatMap((r) =>
+      (r.items || [])
+        .filter((i) => i.status === "requested" && i.source_location?.id === location.id)
+        .map((i) => i.product?.id)
+    );
+    // its line may be decided on another device while the count is being typed
+    if (counting) ids.push(counting.id);
+    const seq = ++stockSeq.current;
+    try {
+      const [rows, corrections] = await Promise.all([
+        inChunks(ids, (part) =>
+          supabase.from("product_list").select("product_id, quantity")
+            .eq("location_id", location.id).eq("status", "available").in("product_id", part)),
+        inChunks(ids, (part) =>
+          supabase.from("inventory_corrections").select("product_id, reported_quantity")
+            .eq("location_id", location.id).eq("status", "pending").in("product_id", part)),
+      ]);
+      if (seq !== stockSeq.current) return; // a newer load is running
+      const next = new Map(ids.map((id) => [id, 0]));
+      for (const r of rows) next.set(r.product_id, next.get(r.product_id) + (r.quantity || 0));
+      setStock(next);
+      setSentCounts(new Map(corrections.map((c) => [c.product_id, c.reported_quantity])));
+    } catch (e) {
+      console.error("Stock of requested items not loaded", e); // keep what is on screen
+    }
+  }, [requests, counting, location.id]);
+
+  useEffect(() => {
+    loadStock();
+  }, [loadStock]);
+  useLiveRefresh(["product_list", "inventory_corrections"], loadStock, {
+    match: (c) => rowIs(c, "location_id", location.id),
+  });
+
   // Helper: update a single item's status in local state
   function updateItemLocally(requestId, itemId, newStatus, extraFields = {}) {
     setRequests((prev) => {
@@ -1677,6 +1722,18 @@ function IncomingTab({ t, location, showToast }) {
   return (
     <div className="space-y-4">
       {setCheckDialog}
+      {counting && (
+        <ShelfCountModal
+          product={counting}
+          systemQty={stock.get(counting.id)}
+          locationId={location.id}
+          onSent={() => {
+            setCounting(null); // also loads the numbers again
+            showToast(t("warehouseStockCorrections.success.sentToOwner"), "success");
+          }}
+          onClose={() => setCounting(null)}
+        />
+      )}
       {/* Search + Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-sm text-neutral-600">
@@ -1814,6 +1871,34 @@ function IncomingTab({ t, location, showToast }) {
                             <p className="text-sm font-medium text-neutral-900">
                               {item.product?.name || t("warehouseRequests.common.unknown")}
                             </p>
+                            {isItemPending && item.source_location?.id === location.id && stock.has(item.product?.id) && (
+                              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-500">
+                                {t("warehouseStockCorrections.create.systemQty")}:
+                                <span className={`text-sm font-bold ${
+                                  stock.get(item.product.id) < item.requested_qty ? "text-red-600" : "text-neutral-900"
+                                }`}>
+                                  {stock.get(item.product.id)}
+                                </span>
+                                {sentCounts.has(item.product.id) ? (
+                                  <span
+                                    title={t("warehouseStockCorrections.errors.alreadyPending")}
+                                    className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-medium text-amber-700"
+                                  >
+                                    <Clock className="w-3 h-3" />
+                                    → {sentCounts.get(item.product.id)}
+                                  </span>
+                                ) : (
+                                  <button
+                                    onClick={() => setCounting(item.product)}
+                                    title={t("warehouseStockCorrections.create.title")}
+                                    aria-label={t("warehouseStockCorrections.create.title")}
+                                    className="rounded-lg border border-neutral-200 bg-white p-1.5 text-blue-600 hover:bg-blue-50"
+                                  >
+                                    <Pencil className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            )}
                           </div>
                           <div className="col-span-2 max-md:flex-1 max-md:min-w-0">
                             <p className="text-sm text-neutral-500">

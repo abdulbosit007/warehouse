@@ -20,7 +20,7 @@ const PARALLEL = 6; // requests sent at the same time
 const PAGE = 1000; // rows per request (the database's limit)
 
 // Ids in chunks, a few chunks at a time
-async function inChunks(ids, fetchChunk, size = 200) {
+export async function inChunks(ids, fetchChunk, size = 200) {
   const list = [...new Set(ids)].filter(Boolean);
   const chunks = [];
   for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size));
