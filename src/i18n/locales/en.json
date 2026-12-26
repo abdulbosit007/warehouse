@@ -1445,6 +1445,7 @@
       "activeCountLabel": "active requests"
     },
     "incoming": {
+      "countNote": "Don't count items of requests you have already approved, even if they are still on the shelf.",
       "emptyTitle": "No Incoming Requests",
       "emptyHint": "Requests from other locations will appear here",
       "summary": "pending requests need your attention"

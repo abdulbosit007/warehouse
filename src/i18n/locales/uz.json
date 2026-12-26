@@ -1445,6 +1445,7 @@
       "activeCountLabel": "ta faol so‘rov"
     },
     "incoming": {
+      "countNote": "Tasdiqlangan so‘rovlardagi tovarlarni sanamang, hali javonda tursa ham.",
       "emptyTitle": "Kiruvchi so‘rovlar yo‘q",
       "emptyHint": "Boshqa manzillardan so‘rovlar shu yerda ko‘rinadi",
       "summary": "ta kutilayotgan so‘rov e’tiboringizni talab qiladi"
