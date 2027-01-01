@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react"; // useRef used in DateRangePicker
-import { supabase } from "../../lib/supabaseClient";
+import { supabase, fetchAll } from "../../lib/supabaseClient";
 import useCurrentUser from "../../hooks/useCurrentUser";
 import useLiveRefresh from "../../hooks/useLiveRefresh";
 import { useTranslation } from "react-i18next";
@@ -344,7 +344,9 @@ export default function OwnerHistory() {
     delay: 3000,
   });
 
+  const lastLoad = useRef(0);
   async function loadData({ silent = false } = {}) {
+    const load = ++lastLoad.current;
     if (!silent) {
       setLoading(true);
       setError(null);
@@ -358,8 +360,8 @@ export default function OwnerHistory() {
       if (locErr) throw locErr;
       setLocations((locs || []).filter(l => l.kind === "branch"));
 
-      /* 2. Transactions (all types) in date window */
-      const { data: txs, error: txErr } = await supabase
+      /* 2. Transactions (all types) in date window, past the 1000-row limit */
+      const { data: txs, error: txErr } = await fetchAll(() => supabase
         .from("transactions")
         .select(`
           id, type, status, created_at, location_id,
@@ -372,9 +374,9 @@ export default function OwnerHistory() {
         .eq("status", "committed")
         .gte("created_at", dateFrom)
         .lte("created_at", dateTo)
-        .order("created_at", { ascending: true })
-        .limit(3000);
+        .order("created_at", { ascending: true }));
       if (txErr) throw txErr;
+      if (load !== lastLoad.current) return; // another period was chosen meanwhile
       setTransactions(txs || []);
 
       /* 3. product_list — paginated (server cap = 1000/page) */
@@ -421,9 +423,9 @@ export default function OwnerHistory() {
     } catch (err) {
       console.error("Load history error", err);
       // a failed quiet refresh keeps the page as it is
-      if (!silent) setError(err?.message || "Failed to load data.");
+      if (!silent && load === lastLoad.current) setError(err?.message || "Failed to load data.");
     } finally {
-      setLoading(false);
+      if (load === lastLoad.current) setLoading(false);
     }
   }
 
@@ -603,6 +605,7 @@ export default function OwnerHistory() {
           <button
             key={key}
             onClick={() => setActiveTab(key)}
+            aria-pressed={activeTab === key}
             className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all max-md:shrink-0 max-md:px-3 max-md:whitespace-nowrap ${
               activeTab === key ? "bg-white text-indigo-700 shadow-sm" : "text-neutral-500 hover:text-neutral-800"
             }`}
