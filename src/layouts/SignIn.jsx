@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "../lib/supabaseClient";
+import { signOut, supabase } from "../lib/supabaseClient";
 
 // Parse role name to determine type
 // - "Owner" → owner
@@ -34,6 +34,8 @@ export default function SignIn() {
     setLoading(true);
     const { error: oauthErr } = await supabase.auth.signInWithOAuth({
       provider: "google",
+      // otherwise Google signs the last account in again without asking
+      options: { queryParams: { prompt: "select_account" } },
     });
     if (oauthErr) {
       console.error("[SIGNIN] OAuth error:", oauthErr);
@@ -101,7 +103,7 @@ export default function SignIn() {
 
       if (!row) {
         console.warn("[SIGNIN] No approved users_list row found; signing out");
-        await supabase.auth.signOut();
+        await signOut();
         setError(
           "You are not allowed to access this system. Please contact the owner."
         );

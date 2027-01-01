@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
+const STORAGE_KEY = 'wms-auth'; // Unique key to avoid conflicts
+
 export const supabase = createClient(
   import.meta.env.VITE_SUPABASE_URL,
   import.meta.env.VITE_SUPABASE_ANON_KEY,
@@ -9,7 +11,7 @@ export const supabase = createClient(
       autoRefreshToken: true,
       detectSessionInUrl: true,
       flowType: 'pkce', // More secure and better iOS compatibility
-      storageKey: 'wms-auth', // Unique key to avoid conflicts
+      storageKey: STORAGE_KEY,
     },
   }
 );
@@ -20,6 +22,15 @@ supabase.auth.onAuthStateChange((event, session) => {
 });
 
 window.supabase = supabase;
+
+/**
+ * Signs out on this device only: several people can use one account. If this account was already signed out on another device, Supabase gives an
+ * error and keeps the old key, and the sign-in page would let the user straight back in.
+ */
+export async function signOut() {
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
+  if (error) localStorage.removeItem(STORAGE_KEY);
+}
 
 /**
  * Fetch ALL rows from a Supabase query, bypassing the default 1,000-row limit.
