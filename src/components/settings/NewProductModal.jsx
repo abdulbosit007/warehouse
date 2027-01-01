@@ -126,11 +126,11 @@ export default function NewProductModal({ categories, categoryId, onCategoryChan
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-neutral-700 mb-1.5">{t("ownerHome.editModal.price")}</label>
-              <input type="number" min={0} value={form.price} onChange={set("price")} className={inputClass} />
+              <input type="number" step="any" inputMode="decimal" min={0} value={form.price} onChange={set("price")} className={inputClass} />
             </div>
             <div>
               <label className="block text-xs font-medium text-neutral-700 mb-1.5">{t("ownerHome.editModal.salePrice")}</label>
-              <input type="number" min={0} value={form.sale_price} onChange={set("sale_price")} className={inputClass} />
+              <input type="number" step="any" inputMode="decimal" min={0} value={form.sale_price} onChange={set("sale_price")} className={inputClass} />
             </div>
           </div>
         </div>

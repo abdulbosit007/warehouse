@@ -101,7 +101,7 @@ function FilterModal({ categories, filters, onApply, onClose }) {
             </label>
             <div className="flex items-center gap-3">
               <input
-                type="number"
+                type="number" step="any" inputMode="decimal"
                 placeholder={t("branch1.home.filters.price.min")}
                 value={localFilters.priceMin}
                 onChange={(e) => setLocalFilters({ ...localFilters, priceMin: e.target.value })}
@@ -109,7 +109,7 @@ function FilterModal({ categories, filters, onApply, onClose }) {
               />
               <span className="text-neutral-400">—</span>
               <input
-                type="number"
+                type="number" step="any" inputMode="decimal"
                 placeholder={t("branch1.home.filters.price.max")}
                 value={localFilters.priceMax}
                 onChange={(e) => setLocalFilters({ ...localFilters, priceMax: e.target.value })}

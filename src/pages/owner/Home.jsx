@@ -203,7 +203,7 @@ function EditProductModal({ product, categories, products, sets, onClose, onSave
                 {t("ownerHome.editModal.price")}
               </label>
               <input
-                type="number"
+                type="number" step="any" inputMode="decimal"
                 value={form.price}
                 onChange={(e) => setForm({ ...form, price: e.target.value })}
                 className="w-full rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
@@ -214,7 +214,7 @@ function EditProductModal({ product, categories, products, sets, onClose, onSave
                 {t("ownerHome.editModal.salePrice")}
               </label>
               <input
-                type="number"
+                type="number" step="any" inputMode="decimal"
                 value={form.sale_price}
                 onChange={(e) => setForm({ ...form, sale_price: e.target.value })}
                 className="w-full rounded-xl border border-neutral-300 bg-neutral-50 px-4 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
@@ -422,7 +422,7 @@ function FilterModal({ categories, locations, filters, onApply, onClose }) {
             {!localFilters.noPrice && (
               <div className="flex items-center gap-3">
                 <input
-                  type="number"
+                  type="number" step="any" inputMode="decimal"
                   placeholder={t("ownerHome.filters.min")}
                   value={localFilters.priceMin}
                   onChange={(e) =>
@@ -432,7 +432,7 @@ function FilterModal({ categories, locations, filters, onApply, onClose }) {
                 />
                 <span className="text-neutral-400">—</span>
                 <input
-                  type="number"
+                  type="number" step="any" inputMode="decimal"
                   placeholder={t("ownerHome.filters.max")}
                   value={localFilters.priceMax}
                   onChange={(e) =>
