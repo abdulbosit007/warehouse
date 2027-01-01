@@ -50,6 +50,7 @@ export default function Catalog() {
           <button
             key={id}
             onClick={() => setTab(id)}
+            aria-pressed={tab === id}
             className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 max-md:shrink-0 max-md:px-3 max-md:whitespace-nowrap ${
               tab === id ? "bg-white text-indigo-600 shadow-sm" : "text-neutral-500 hover:text-neutral-700"
             }`}

@@ -58,6 +58,42 @@
     "approve": "Approve",
     "saving": "Saving…"
   },
+  "helpChat": {
+    "title": "Help",
+    "subtitle": "AI assistant",
+    "intro": "Ask how to do something, or about stock, sales and loans. I only look: I can't change anything.",
+    "example1": "The shelf count is different from the system. What do I do?",
+    "example2": "What does “in transit” mean?",
+    "example3": "How many black mixers are left?",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Writing the answer…",
+    "newChat": "New chat",
+    "chats": "Chats",
+    "deleteChat": "Delete the chat",
+    "noChats": "No chats yet.",
+    "chatsHere": "Chats are kept only on this device.",
+    "back": "Back",
+    "limit": "That's too many questions for one day. Try again later.",
+    "failed": "No answer came. Try again in a moment.",
+    "speak": "Speak",
+    "stop": "Finish speaking",
+    "listening": "Speak, then press the button",
+    "hearing": "Turning your speech into text…",
+    "noSpeech": "I couldn't hear any words. Try again closer to the microphone.",
+    "signInAgain": "Your sign-in is no longer valid. Sign out in Profile and sign in again.",
+    "voiceFailed": "Couldn't turn the recording into text. Try again or type the question.",
+    "voiceLimit": "That's too many recordings for one day. Type the question instead.",
+    "micBlocked": "The microphone isn't available. Allow it for this site in the browser's settings.",
+    "showMe": "Show me",
+    "tour": {
+      "press": "Press",
+      "menu": "Open the menu",
+      "next": "Next",
+      "done": "Done",
+      "missing": "This place isn't on the screen now. If a window is open, close it."
+    }
+  },
   "common": {
     "loading": "Loading...",
     "refresh": "Refresh",
@@ -347,6 +383,15 @@
       "qty": "Qty",
       "pair": "Pair SKU"
     },
+    "pair": {
+      "inBatch": "{{name}} (this batch)",
+      "notYet": "new: linked when it's accepted",
+      "sent": "+ pair {{sku}}",
+      "hint": "The pair's SKU (e.g. the rakovina of this tumba). The two are linked when both products exist.",
+      "thisBatch": "this batch",
+      "linked": "pair: {{name}}",
+      "short": "only {{free}} free, {{count}} short"
+    },
     "actions": {
       "delete": "Delete",
       "sendAll": "Send All ({{count}})",
@@ -382,15 +427,6 @@
     "errors": {
       "fetchDraftFailed": "Failed to fetch draft items.",
       "fixBeforeSending": "Fix these draft row(s) before sending:"
-    },
-    "pair": {
-      "inBatch": "{{name}} (this batch)",
-      "notYet": "new: linked when it's accepted",
-      "sent": "+ pair {{sku}}",
-      "hint": "The pair's SKU (e.g. the rakovina of this tumba). The two are linked when both products exist.",
-      "thisBatch": "this batch",
-      "linked": "pair: {{name}}",
-      "short": "only {{free}} free, {{count}} short"
     }
   },
   "ownerAuditDetail": {
@@ -550,7 +586,8 @@
       "categories": "Products & categories",
       "users": "Users",
       "locations": "Locations",
-      "reports": "Reports"
+      "reports": "Reports",
+      "assistant": "Assistant"
     },
     "categories": {
       "title": "Category Management",
@@ -637,6 +674,55 @@
     },
     "confirm": {
       "deleteCategory": "Are you sure you want to delete \"{{name}}\"?"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "subtitle": "Who asks what, what it answers and what it costs",
+      "cards": {
+        "questions": "Questions",
+        "cost": "Cost (estimate)",
+        "speech": "Spoken",
+        "unanswered": "Not answered"
+      },
+      "person": "Person",
+      "costNote": "This cost is an estimate, not the exact bill. Google's discounts, taxes and price changes are not included.",
+      "bill": "Open the real bill in Google Cloud",
+      "costUnknown": "Some answers came from a model whose price the app doesn't know.",
+      "kinds": {
+        "all": "All",
+        "data": "About data",
+        "howto": "How to use the app",
+        "unanswered": "Not answered",
+        "speech": "Spoken"
+      },
+      "empty": "No questions here.",
+      "more": "Show more ({{count}})",
+      "read": "Data it read:",
+      "types": {
+        "ANSWER": "How to use the app",
+        "DATA": "About data",
+        "NO_INFO": "Doesn't know",
+        "ACTION": "Asked to do something",
+        "BUG": "Problem in the app",
+        "CHAT": "Conversation",
+        "OFF_TOPIC": "Not about the app",
+        "REFUSED": "Refused",
+        "LIMIT": "Daily limit",
+        "ERROR": "No answer, failed",
+        "SPEECH": "Spoken",
+        "PENDING": "Not finished"
+      },
+      "lookups": {
+        "stock": "Stock",
+        "missing_here": "Missing here, in stock elsewhere",
+        "sales": "Sales",
+        "loans": "Loans",
+        "requests": "Requests and transfers",
+        "incoming": "Incoming batches",
+        "product_history": "Product history",
+        "corrections": "Corrections",
+        "restock": "What to order"
+      }
     },
     "reports": {
       "title": "Reports",
@@ -1834,6 +1920,7 @@
         "ok": "OK",
         "allGood": "OK: everything since the start adds up"
       },
+      "auditNote": "Audit corrected: {{diff}}",
       "bucket": {
         "available": "Available",
         "in_transit": "In transit",
@@ -1968,8 +2055,7 @@
         "never": "never been at this location",
         "quiet": "no stock and no changes here since the opening",
         "noMatch": "No product matches “{{q}}”"
-      },
-      "auditNote": "Audit corrected: {{diff}}"
+      }
     },
     "summary": {
       "transactions": "Transactions",

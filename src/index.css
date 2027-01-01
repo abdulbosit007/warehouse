@@ -36,3 +36,11 @@
     font-size: 16px !important;
   }
 }
+
+/* the help chat opening (HelpChat) */
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}

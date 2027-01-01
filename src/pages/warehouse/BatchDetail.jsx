@@ -630,6 +630,7 @@ export default function WarehouseBatchDetail() {
       <div className="inline-flex rounded-xl border border-neutral-200 p-1 bg-neutral-50">
         <button
           onClick={() => setMode("needs")}
+          aria-pressed={mode === "needs"}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             mode === "needs" ? "bg-white shadow-sm text-neutral-900" : "text-neutral-600 hover:text-neutral-900"
           }`}
@@ -646,6 +647,7 @@ export default function WarehouseBatchDetail() {
 
         <button
           onClick={() => setMode("final")}
+          aria-pressed={mode === "final"}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             mode === "final" ? "bg-white shadow-sm text-neutral-900" : "text-neutral-600 hover:text-neutral-900"
           }`}

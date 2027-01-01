@@ -816,6 +816,7 @@ export default function InventoryBatchDetail() {
       <div className="inline-flex rounded-full border border-neutral-200 bg-white p-1 shadow-sm">
         <button
           onClick={() => setActiveTab("audit")}
+          aria-pressed={activeTab === "audit"}
           className={`rounded-full px-4 py-2 text-sm font-medium transition ${
             activeTab === "audit" ? "bg-[#4f46e5] text-white shadow-sm" : "text-neutral-700 hover:bg-neutral-100"
           }`}
@@ -831,6 +832,7 @@ export default function InventoryBatchDetail() {
 
         <button
           onClick={() => setActiveTab("user")}
+          aria-pressed={activeTab === "user"}
           className={`rounded-full px-4 py-2 text-sm font-medium transition ${
             activeTab === "user" ? "bg-[#4f46e5] text-white shadow-sm" : "text-neutral-700 hover:bg-neutral-100"
           }`}

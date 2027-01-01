@@ -108,6 +108,7 @@ export default function TransfersSection({ location }) {
           <button
             key={key}
             onClick={() => { setTab(key); if (key === "incoming") refreshBadge(); }}
+            aria-pressed={tab === key}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
               tab === key
                 ? "bg-white text-neutral-900 shadow-sm"

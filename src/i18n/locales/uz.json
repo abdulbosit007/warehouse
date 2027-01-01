@@ -58,6 +58,42 @@
     "approve": "Tasdiqlash",
     "saving": "Saqlanmoqda…"
   },
+  "helpChat": {
+    "title": "Yordam",
+    "subtitle": "AI yordamchi",
+    "intro": "Biror narsani qanday qilishni yoki qoldiq, sotuv va qarzlar haqida so‘rang. Men faqat ko‘raman, hech narsani o‘zgartirmayman.",
+    "example1": "Javondagi son tizimdagidan farq qilyapti. Nima qilaman?",
+    "example2": "“Yo‘lda” degani nima?",
+    "example3": "Nechta qora smesitel qolgan?",
+    "placeholder": "Savolingizni yozing…",
+    "send": "Yuborish",
+    "thinking": "Javob yozilmoqda…",
+    "newChat": "Yangi suhbat",
+    "chats": "Suhbatlar",
+    "deleteChat": "Suhbatni o‘chirish",
+    "noChats": "Hali suhbatlar yo‘q.",
+    "chatsHere": "Suhbatlar faqat shu qurilmada saqlanadi.",
+    "back": "Orqaga",
+    "limit": "Bir kun uchun savollar juda ko‘p. Keyinroq urinib ko‘ring.",
+    "failed": "Javob kelmadi. Birozdan keyin qayta urinib ko‘ring.",
+    "speak": "Ovoz bilan aytish",
+    "stop": "Yozishni tugatish",
+    "listening": "Gapiring, so‘ng tugmani bosing",
+    "hearing": "Ovoz matnga aylantirilmoqda…",
+    "noSpeech": "So‘zlar eshitilmadi. Mikrofonga yaqinroq gapirib, qayta urinib ko‘ring.",
+    "signInAgain": "Kirish endi amal qilmaydi. Profilda chiqib, qaytadan kiring.",
+    "voiceFailed": "Ovozni matnga aylantirib bo‘lmadi. Qayta urinib ko‘ring yoki savolni yozing.",
+    "voiceLimit": "Bir kun uchun ovozli yozuvlar juda ko‘p. Savolni yozib yuboring.",
+    "micBlocked": "Mikrofon ishlamayapti. Brauzer sozlamalarida shu sayt uchun mikrofonga ruxsat bering.",
+    "showMe": "Ko‘rsatish",
+    "tour": {
+      "press": "Bosing:",
+      "menu": "Menyuni oching",
+      "next": "Keyingi",
+      "done": "Tushunarli",
+      "missing": "Hozir bu joy ekranda yo‘q. Oyna ochiq bo‘lsa, uni yoping."
+    }
+  },
   "common": {
     "loading": "Yuklanmoqda...",
     "refresh": "Yangilash",
@@ -347,6 +383,15 @@
       "qty": "Soni",
       "pair": "Juft SKU"
     },
+    "pair": {
+      "inBatch": "{{name}} (shu partiyada)",
+      "notYet": "yangi: qabul qilinganda bog‘lanadi",
+      "sent": "+ jufti {{sku}}",
+      "hint": "Juftning SKU si (masalan, shu tumbaning rakovinasi). Ikkala mahsulot tizimda paydo bo‘lganda bog‘lanadi.",
+      "thisBatch": "shu partiyada",
+      "linked": "jufti: {{name}}",
+      "short": "faqat {{free}} bo‘sh, {{count}} ta yetishmaydi"
+    },
     "actions": {
       "delete": "O‘chirish",
       "sendAll": "Hammasini yuborish ({{count}})",
@@ -382,15 +427,6 @@
     "errors": {
       "fetchDraftFailed": "Qoralama pozitsiyalarni olishda xatolik.",
       "fixBeforeSending": "Yuborishdan oldin quyidagi qatorlarni to‘g‘rilang:"
-    },
-    "pair": {
-      "inBatch": "{{name}} (shu partiyada)",
-      "notYet": "yangi: qabul qilinganda bog‘lanadi",
-      "sent": "+ jufti {{sku}}",
-      "hint": "Juftning SKU si (masalan, shu tumbaning rakovinasi). Ikkala mahsulot tizimda paydo bo‘lganda bog‘lanadi.",
-      "thisBatch": "shu partiyada",
-      "linked": "jufti: {{name}}",
-      "short": "faqat {{free}} bo‘sh, {{count}} ta yetishmaydi"
     }
   },
   "ownerAuditDetail": {
@@ -550,7 +586,8 @@
       "categories": "Mahsulot va kategoriyalar",
       "users": "Foydalanuvchilar",
       "locations": "Manzillar",
-      "reports": "Hisobotlar"
+      "reports": "Hisobotlar",
+      "assistant": "Yordamchi"
     },
     "categories": {
       "title": "Kategoriyalarni boshqarish",
@@ -637,6 +674,55 @@
     },
     "confirm": {
       "deleteCategory": "\"{{name}}\" ni o'chirishni xohlaysizmi?"
+    },
+    "assistant": {
+      "title": "Yordamchi",
+      "subtitle": "Kim nima so‘raydi, u nima javob beradi va qancha turadi",
+      "cards": {
+        "questions": "Savollar",
+        "cost": "Narxi (taxminan)",
+        "speech": "Ovozli",
+        "unanswered": "Javobsiz"
+      },
+      "person": "Kim",
+      "costNote": "Bu taxminiy narx, aniq hisob emas. Google chegirmalari, soliqlar va narx o‘zgarishlari hisobga olinmagan.",
+      "bill": "Aniq hisobni Google Cloud’da ochish",
+      "costUnknown": "Ba’zi javoblarni narxi ilovaga noma’lum model bergan.",
+      "kinds": {
+        "all": "Hammasi",
+        "data": "Ma’lumotlar haqida",
+        "howto": "Ilovadan foydalanish",
+        "unanswered": "Javobsiz",
+        "speech": "Ovozli"
+      },
+      "empty": "Savollar yo‘q.",
+      "more": "Yana ko‘rsatish ({{count}})",
+      "read": "O‘qigan ma’lumotlari:",
+      "types": {
+        "ANSWER": "Ilovadan foydalanish",
+        "DATA": "Ma’lumotlar haqida",
+        "NO_INFO": "Bilmaydi",
+        "ACTION": "Biror ish qilishni so‘ragan",
+        "BUG": "Ilovadagi muammo",
+        "CHAT": "Suhbat",
+        "OFF_TOPIC": "Ilova haqida emas",
+        "REFUSED": "Rad etilgan",
+        "LIMIT": "Kunlik chegara",
+        "ERROR": "Javob kelmadi, xato",
+        "SPEECH": "Ovozli",
+        "PENDING": "Tugallanmagan"
+      },
+      "lookups": {
+        "stock": "Qoldiq",
+        "missing_here": "Bu yerda yo‘q, boshqa joyda bor",
+        "sales": "Sotuvlar",
+        "loans": "Qarzlar",
+        "requests": "So‘rovlar va o‘tkazmalar",
+        "incoming": "Kiruvchi partiyalar",
+        "product_history": "Mahsulot tarixi",
+        "corrections": "Tuzatishlar",
+        "restock": "Nima buyurtma qilish"
+      }
     },
     "reports": {
       "title": "Hisobotlar",
@@ -1834,6 +1920,7 @@
         "ok": "OK",
         "allGood": "OK: boshidan hammasi to‘g‘ri"
       },
+      "auditNote": "Audit tuzatdi: {{diff}}",
       "bucket": {
         "available": "Mavjud",
         "in_transit": "Yo‘lda",
@@ -1968,8 +2055,7 @@
         "never": "bu joyda hech qachon bo‘lmagan",
         "quiet": "boshlang‘ich qoldiqdan beri bu yerda qoldiq ham, o‘zgarish ham yo‘q",
         "noMatch": "«{{q}}» bo‘yicha mahsulot topilmadi"
-      },
-      "auditNote": "Audit tuzatdi: {{diff}}"
+      }
     },
     "summary": {
       "transactions": "Tranzaksiyalar",

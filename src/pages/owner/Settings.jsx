@@ -19,10 +19,12 @@ import {
   AlertCircle,
   Package,
   FileSpreadsheet,
+  MessageCircleQuestion,
 } from "lucide-react";
 import UsersTab from "../../components/settings/UsersTab";
 import LocationsTab from "../../components/settings/LocationsTab";
 import ReportsTab from "../../components/settings/ReportsTab";
+import AssistantTab from "../../components/settings/AssistantTab";
 import NewProductModal from "../../components/settings/NewProductModal";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -588,6 +590,7 @@ export default function Settings() {
     { id: "locations", label: t("ownerSettings.tabs.locations"), icon: MapPin },
     { id: "categories", label: t("ownerSettings.tabs.categories"), icon: Tag },
     { id: "reports", label: t("ownerSettings.tabs.reports", "Hisobotlar"), icon: FileSpreadsheet },
+    { id: "assistant", label: t("ownerSettings.tabs.assistant"), icon: MessageCircleQuestion },
   ];
 
   if (authLoading) {
@@ -639,6 +642,7 @@ export default function Settings() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
+              aria-pressed={isActive}
               className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 max-md:shrink-0 max-md:px-3 max-md:whitespace-nowrap ${
                 isActive
                   ? "bg-white text-indigo-600 shadow-sm"
@@ -658,6 +662,7 @@ export default function Settings() {
         {activeTab === "users" && <UsersTab />}
         {activeTab === "locations" && <LocationsTab />}
         {activeTab === "reports" && <ReportsTab />}
+        {activeTab === "assistant" && <AssistantTab />}
       </div>
     </div>
   );
