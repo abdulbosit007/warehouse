@@ -88,6 +88,7 @@ export default function LoanSection({
                 if (key === "active"  && loadActiveLoans)  loadActiveLoans();
                 if (key === "history" && loadLoanHistory)  loadLoanHistory(loanHistoryDay || new Date());
               }}
+              aria-pressed={mode === key}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                 mode === key
                   ? "bg-white text-neutral-900 shadow-sm"

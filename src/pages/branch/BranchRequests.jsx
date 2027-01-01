@@ -374,6 +374,7 @@ export default function BranchRequests() {
             <button
               key={key}
               onClick={() => setMode(key)}
+              aria-pressed={mode === key}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap ${
                 mode === key
                   ? "bg-white text-neutral-900 shadow-sm"
@@ -404,6 +405,7 @@ export default function BranchRequests() {
                 setActiveTab(tab.key);
                 if (tab.key === "history") markHistorySeen();
               }}
+              aria-pressed={isActive}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap ${
                 isActive
                   ? "bg-white text-neutral-900 shadow-sm"
@@ -951,6 +953,7 @@ function NewRequestTab({ location, showToast }) {
           <div className="bg-neutral-100 rounded-xl p-1 inline-flex gap-1 max-md:max-w-full max-md:overflow-x-auto">
             <button
               onClick={() => setMode("search")}
+              aria-pressed={false}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap text-neutral-500 hover:text-neutral-700 hover:bg-white/50"
             >
               <Search className="w-4 h-4" />
@@ -958,6 +961,7 @@ function NewRequestTab({ location, showToast }) {
             </button>
             <button
               onClick={() => setMode("incoming")}
+              aria-pressed={true}
               className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap bg-white text-neutral-900 shadow-sm"
             >
               <Globe className="w-4 h-4 text-emerald-600" />
@@ -1137,6 +1141,7 @@ function NewRequestTab({ location, showToast }) {
         <div className="bg-neutral-100 rounded-xl p-1 inline-flex gap-1 max-md:max-w-full max-md:overflow-x-auto">
           <button
             onClick={() => setMode("search")}
+            aria-pressed={true}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap bg-white text-neutral-900 shadow-sm"
           >
             <Search className="w-4 h-4 text-emerald-600" />
@@ -1144,6 +1149,7 @@ function NewRequestTab({ location, showToast }) {
           </button>
           <button
             onClick={() => setMode("incoming")}
+            aria-pressed={false}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap text-neutral-500 hover:text-neutral-700 hover:bg-white/50"
           >
             <Globe className="w-4 h-4" />

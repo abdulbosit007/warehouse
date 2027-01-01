@@ -178,6 +178,7 @@ export default function LoanHistory({
                   setViewMode(key);
                   if (key === "date") clearProductSearch();
                 }}
+                aria-pressed={viewMode === key}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap ${
                   viewMode === key
                     ? "bg-white text-neutral-900 shadow-sm"

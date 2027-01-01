@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { supabase } from "../lib/supabaseClient";
+import { signOut } from "../lib/supabaseClient";
 import useCurrentUser from "../hooks/useCurrentUser";
 import {
   User,
@@ -75,8 +75,8 @@ export default function Profile() {
   }, [loading, authUser, navigate]);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
-    navigate("/signin", { replace: true });
+    await signOut();
+    window.location.replace("/"); // a full load: nothing of this user stays in memory
   };
 
   const handleCopyEmail = async () => {

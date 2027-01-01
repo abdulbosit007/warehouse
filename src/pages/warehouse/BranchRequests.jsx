@@ -443,6 +443,7 @@ export default function BranchRequests() {
               <button
                 key={key}
                 onClick={() => setMode(key)}
+                aria-pressed={mode === key}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap ${
                   mode === key
                     ? "bg-white text-neutral-900 shadow-sm"
@@ -469,6 +470,7 @@ export default function BranchRequests() {
                       setActiveTab(tab.key);
                       if (tab.key === "history") markHistorySeen();
                     }}
+                    aria-pressed={isActive}
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all max-md:shrink-0 max-md:whitespace-nowrap ${
                       isActive
                         ? "bg-white text-neutral-900 shadow-sm"

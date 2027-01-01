@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import HelpChat from "./HelpChat";
 
 // Theme color configurations
 const THEMES = {
@@ -47,6 +48,7 @@ export default function Navbar({
   branchId,
   theme = "indigo", // "indigo" | "emerald" | "blue"
   badges = {}, // { badgeKey: count }
+  user,
 }) {
   const themeConfig = THEMES[theme] || THEMES.indigo;
   const [open, setOpen] = useState(false);
@@ -137,7 +139,8 @@ export default function Navbar({
             </button>
           </div>
 
-          {/* Right: desktop nav + language */}
+          {/* Right: desktop nav + language, help */}
+          <div className="flex items-center gap-1">
           <div className={`items-center hidden gap-3 ${many ? "xl:flex" : "lg:flex"}`}>
             <nav className={`flex items-center ${many ? "gap-0.5" : "gap-1"}`}>
               {computedLinks.map((l) => {
@@ -213,6 +216,8 @@ export default function Navbar({
                 </>
               )}
             </div>
+          </div>
+          {user && <HelpChat key={user.id} userId={user.id} />}
           </div>
         </div>
       </header>

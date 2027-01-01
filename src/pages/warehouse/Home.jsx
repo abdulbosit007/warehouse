@@ -880,7 +880,7 @@ export default function WarehouseHome() {
               className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium text-neutral-700 disabled:opacity-50"
             >
               <ChevronLeft className="w-4 h-4" />
-              {t("warehouseHome.pagination.prev")}
+              <span className="max-sm:sr-only">{t("warehouseHome.pagination.prev")}</span>
             </button>
 
             <div className="flex items-center gap-1">
@@ -915,7 +915,7 @@ export default function WarehouseHome() {
               disabled={page === totalPages}
               className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm font-medium text-neutral-700 disabled:opacity-50"
             >
-              {t("warehouseHome.pagination.next")}
+              <span className="max-sm:sr-only">{t("warehouseHome.pagination.next")}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
