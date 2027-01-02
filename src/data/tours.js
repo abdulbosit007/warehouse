@@ -150,8 +150,8 @@ export const TOURS = [
     end: {
       uz: "Mahsulotni toping va javonda nechta borligini yozing: farqni emas, to‘liq sonni. Yuborganingizdan keyin boshqaruvchi qaror qiladi.",
       uzc: "Маҳсулотни топинг ва жавонда нечта борлигини ёзинг: фарқни эмас, тўлиқ сонни. Юборганингиздан кейин бошқарувчи қарор қилади.",
-      ru: "Найдите товар и напишите, сколько его на полке: всё количество, а не разницу. После отправки решает владелец.",
-      en: "Find the product and type how many are on the shelf: the whole number, not the difference. After you send it, the owner decides.",
+      ru: "Найдите товар и напишите, сколько его на полке: всё количество, а не разницу. После отправки решает менеджер.",
+      en: "Find the product and type how many are on the shelf: the whole number, not the difference. After you send it, the manager decides.",
     },
   },
   {
@@ -170,8 +170,8 @@ export const TOURS = [
     end: {
       uz: "Boshqaruvchi auditni boshlagan bo‘lsa, u shu sahifaning yuqorisida turadi: uni ochib sanaysiz. Oldingi auditlaringiz pastda.",
       uzc: "Бошқарувчи аудитни бошлаган бўлса, у шу саҳифанинг юқорисида туради: уни очиб санайсиз. Олдинги аудитларингиз пастда.",
-      ru: "Если владелец начал аудит, он вверху этой страницы: откройте его и считайте. Ваши прошлые аудиты ниже.",
-      en: "If the owner has started an audit, it is at the top of this page: open it and count. Your old audits are below.",
+      ru: "Если менеджер начал аудит, он вверху этой страницы: откройте его и считайте. Ваши прошлые аудиты ниже.",
+      en: "If the manager has started an audit, it is at the top of this page: open it and count. Your old audits are below.",
     },
   },
 
@@ -334,8 +334,8 @@ export const TOURS = [
     end: {
       uz: "Har bir kutayotgan qatorda tizimdagi soningiz ko‘rinadi. Yonidagi kichik tugma oyna ochadi: javondagi haqiqiy sonni yozasiz va u boshqaruvchiga tuzatish bo‘lib boradi.",
       uzc: "Ҳар бир кутаётган қаторда тизимдаги сонингиз кўринади. Ёнидаги кичик тугма ойна очади: жавондаги ҳақиқий сонни ёзасиз ва у бошқарувчига тузатиш бўлиб боради.",
-      ru: "На каждой ожидающей строке видно ваше количество в системе. Маленькая кнопка рядом открывает окно: напишите реальное количество на полке, и оно уйдёт владельцу как исправление.",
-      en: "Each waiting line shows your quantity in the system. The small button next to it opens a window: type the real number on the shelf and it goes to the owner as a correction.",
+      ru: "На каждой ожидающей строке видно ваше количество в системе. Маленькая кнопка рядом открывает окно: напишите реальное количество на полке, и оно уйдёт менеджеру как исправление.",
+      en: "Each waiting line shows your quantity in the system. The small button next to it opens a window: type the real number on the shelf and it goes to the manager as a correction.",
     },
   },
   {
@@ -354,8 +354,8 @@ export const TOURS = [
     end: {
       uz: "Kelmagan mahsulotni toping. Uning qatoridagi X oyna ochadi, u yerda kelmaganini tasdiqlaysiz. Boshqaruvchi buni ko‘radi va qayta yuborishi mumkin.",
       uzc: "Келмаган маҳсулотни топинг. Унинг қаторидаги X ойна очади, у ерда келмаганини тасдиқлайсиз. Бошқарувчи буни кўради ва қайта юбориши мумкин.",
-      ru: "Найдите товар, который не пришёл. Крестик на его строке открывает окно, где это нужно подтвердить. Владелец увидит и сможет отправить снова.",
-      en: "Find the product that did not come. The X on its line opens a window where you confirm it. The owner sees it and can send it again.",
+      ru: "Найдите товар, который не пришёл. Крестик на его строке открывает окно, где это нужно подтвердить. Менеджер увидит и сможет отправить снова.",
+      en: "Find the product that did not come. The X on its line opens a window where you confirm it. The manager sees it and can send it again.",
     },
   },
   {

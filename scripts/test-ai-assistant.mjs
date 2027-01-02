@@ -57,7 +57,7 @@ await ok("\\n written as letters becomes a line break; a role sees only its own 
   assert.equal((await (await post({ question: "q", lang: "uz" })).json()).answer, "Jami 41:\n- Ombor: 33\n\n- Jomiy: 3");
   assert.match(sys(), /menu has only: Bosh sahifa, Analitika/); assert.ok(!/menu has only:[^.]*(Operatsiyalar|undefined)/.test(sys()));
   const art = sys().split("END OF ARTICLES")[0]; // of other roles' articles only the titles: no steps to copy
-  assert.ok(!/^roles: (?![^\n]*owner)/m.test(art)); assert.match(art, /ONLY OTHER ROLES DO THIS, the owner cannot:\n[^]*- Make a sale \(who does it: branch\)/); assert.ok(!/Operatsiyalar|Yangi sotuv|Savat/.test(art));
+  assert.ok(!/^roles: (?![^\n]*manager)/m.test(art)); assert.doesNotMatch(sys(), /\bowner\b/); assert.match(sys(), /role is: manager/); assert.match(art, /ONLY OTHER ROLES DO THIS, the manager cannot:\n[^]*- Make a sale \(who does it: branch\)/); assert.ok(!/Operatsiyalar|Yangi sotuv|Savat/.test(art));
   for (const name of ["warehouse", "branch-1"]) { user = { is_approved: true, roles: { name } }; gem = [answer({ type: "CHAT", answer: "x" })]; await post({ question: "q", lang: "ru" }); assert.ok(!/menu has only:[^.]*undefined/.test(sys())); }
   user = { is_approved: true, roles: { name: "owner" } }; rows = [];
 });
@@ -119,6 +119,11 @@ await ok("recording: text comes back, logged without the sound", async () => {
 });
 await ok("recording: silence gives an empty text, a bad answer 502, a wrong type or size 400", async () => {
   gem = [say({ speech: false, text: "made up", language: "uz" })]; assert.deepEqual(await (await post({ audio: "QQ==", mime: "audio/mp4" })).json(), { text: "" });
+  const heard = async (lang, language, text) => { gem = [say({ speech: true, language, text })]; return (await (await post({ audio: "QQ==", mime: "audio/mp4", lang })).json()).text; };
+  assert.equal(await heard("uzc", "uz", "Smesitel brushed gold nechta qoldi, Ledeme?"), "Смесител brushed gold нечта қолди, Ledeme?");
+  const languages = () => calls.at(-1).body.generationConfig.responseSchema.properties.language.enum;
+  assert.ok(!languages().includes("en")); assert.match(sys(), /never an English sentence/); assert.match(sys(), /brushed, gold/);
+  await heard("en", "en", "How much?"); assert.ok(languages().includes("en")); assert.doesNotMatch(sys(), /never an English sentence/);
   gem = [say({ language: "en", text: "How much?" })]; assert.deepEqual(await (await post({ audio: "QQ==", mime: "audio/mp4", lang: "uzc" })).json(), { text: "How much?" });
   gem = [say({ language: "uz", text: "" })]; assert.deepEqual(await (await post({ audio: "QQ==", mime: "audio/mp4" })).json(), { text: "" });
   rows = []; gem = [say("cut")]; assert.equal((await post({ audio: "QQ==", mime: "audio/mp4" })).status, 502); assert.equal(rows[0].answer_type, "SPEECH"); assert.match(rows[0].answer, /^ERROR SyntaxError/);
