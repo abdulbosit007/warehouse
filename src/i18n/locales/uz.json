@@ -117,7 +117,7 @@
     "rows": "Qatorlar",
     "prev": "Oldingi",
     "next": "Keyingi",
-    "ownerOnly": "Faqat owner kirishi mumkin.",
+    "ownerOnly": "Faqat boshqaruvchi kirishi mumkin.",
     "showingRange": "{{total}} dan {{from}}–{{to}} ko‘rsatilmoqda",
     "authError": "Avtorizatsiya xatosi",
     "signInExpired": "Kirish muddati tugadi. Iltimos, sahifani yangilang.",
@@ -237,12 +237,12 @@
       "branch": "Filial"
     },
     "tabs": {
-      "ownerAudits": "Owner auditlari",
+      "ownerAudits": "Boshqaruvchi auditlari",
       "userDetected": "Foydalanuvchi aniqlagan"
     },
     "empty": {
       "noUserCorrections": "Bu lokatsiya uchun foydalanuvchi tuzatishlari yo‘q",
-      "noOwnerAudits": "Bu lokatsiya uchun owner auditlari yo‘q"
+      "noOwnerAudits": "Bu lokatsiya uchun boshqaruvchi auditlari yo‘q"
     },
     "status": {
       "pending": "Kutilmoqda",
@@ -493,7 +493,7 @@
       "pending": "Kutilmoqda"
     },
     "roles": {
-      "owner": "Ega",
+      "owner": "Boshqaruvchi",
       "warehouse": "Ombor",
       "branch": "Filial",
       "allLocations": "Barcha lokatsiyalar"
@@ -837,11 +837,11 @@
         "pickProductFirst": "Avval mahsulot tanlang.",
         "systemQtyLoading": "Sistemadagi son hali yuklanmoqda. Kuting.",
         "nonNegativeQty": "Manfiy bo‘lmagan son kiriting.",
-        "alreadyPending": "Bu mahsulot uchun ushbu filialda allaqachon kutilayotgan so‘rov bor. Owner qarorini kuting.",
+        "alreadyPending": "Bu mahsulot uchun ushbu filialda allaqachon kutilayotgan so‘rov bor. Boshqaruvchi qarorini kuting.",
         "sendFailed": "So‘rov yuborilmadi."
       },
       "messages": {
-        "sentToOwner": "Tuzatish so‘rovi ownerga yuborildi!"
+        "sentToOwner": "Tuzatish so‘rovi boshqaruvchiga yuborildi!"
       },
       "form": {
         "title": "Qoldiq tafovutini bildirish",
@@ -1628,11 +1628,11 @@
       "submitToOwner": "Auditni boshqaruvchiga yuborish",
       "submitting": "Yuborilmoqda...",
       "successTitle": "Audit muvaffaqiyatli yuborildi!",
-      "successDesc": "Javoblaringiz saqlandi. Egasi natijalarni ko‘rib chiqadi."
+      "successDesc": "Javoblaringiz saqlandi. Boshqaruvchi natijalarni ko‘rib chiqadi."
     },
     "empty": {
       "title": "Hali audit yo‘q",
-      "desc": "Egasini inventarizatsiya audit sessiyasini boshlashini kuting",
+      "desc": "Boshqaruvchi inventarizatsiya audit sessiyasini boshlashini kuting",
       "noMatch": "Filtrlaringizga mos mahsulot topilmadi"
     },
     "modal": {
@@ -1719,7 +1719,7 @@
   "warehouseOwnerRequests": {
     "page": {
       "title": "Kiruvchi partiyalar",
-      "subtitle": "Ownerdan {{count}} ta partiya"
+      "subtitle": "Boshqaruvchidan {{count}} ta partiya"
     },
     "loading": "Yuklanmoqda...",
     "actions": {
@@ -1741,7 +1741,7 @@
     },
     "empty": {
       "title": "Tekshirish uchun partiyalar yo‘q",
-      "subtitle": "Owner yuborgan partiyalar shu yerda chiqadi"
+      "subtitle": "Boshqaruvchi yuborgan partiyalar shu yerda chiqadi"
     },
     "table": {
       "date": "Sana",
@@ -1827,11 +1827,11 @@
       "chooseProduct": "Avval mahsulot tanlang.",
       "systemQtyLoading": "Tizim miqdori yuklanmoqda. Iltimos kuting.",
       "nonNegativeQty": "Manfiy bo‘lmagan miqdor kiriting.",
-      "alreadyPending": "Bu mahsulot uchun allaqachon kutilayotgan tuzatish bor. Owner qarorini kuting.",
+      "alreadyPending": "Bu mahsulot uchun allaqachon kutilayotgan tuzatish bor. Boshqaruvchi qarorini kuting.",
       "sendFailed": "Tuzatish so‘rovini yuborib bo‘lmadi."
     },
     "success": {
-      "sentToOwner": "Tuzatish so‘rovi ownerga yuborildi!"
+      "sentToOwner": "Tuzatish so‘rovi boshqaruvchiga yuborildi!"
     },
     "authError": "Auth xato: {{error}}",
     "onlyWarehouse": "Bu sahifaga faqat ombor foydalanuvchilari kira oladi."
@@ -1861,7 +1861,7 @@
       "notAssigned": "Biriktirilmagan"
     },
     "roles": {
-      "owner": "Owner",
+      "owner": "Boshqaruvchi",
       "warehouse": "Warehouse",
       "branch": "Branch"
     }
@@ -2429,7 +2429,7 @@
   "incomingParts": {
     "arrivedLabel": "Qancha keldi?",
     "restNote": "Qolgan {{count}} tasi kelguncha alohida qator bo'lib kutadi.",
-    "extraNote": "Yuborilganidan {{count}} ta ko'p — hammasi omborga qo'shiladi, egasi buni ko'radi.",
+    "extraNote": "Yuborilganidan {{count}} ta ko'p — hammasi omborga qo'shiladi, boshqaruvchi buni ko'radi.",
     "notArrived": "Kelmadi",
     "moreThanSent": "+{{count}} ortiqcha keldi",
     "statusFull": "To'liq keldi",
@@ -2441,10 +2441,10 @@
     "lineWaiting": "Kutilmoqda",
     "review": "Ko'rib chiqish",
     "confirmRest": "{{sent}} tadan {{arrived}} tasi allaqachon keldi. Qolgan {{count}} tasi kelmasligini tasdiqlang — mahsulot «{{reason}}» deb belgilanadi.",
-    "confirmNone": "{{name}} ×{{count}}: kelmaganini (yoki yetkazib berishda yo'qligini) tasdiqlang. Egasi buni ko'radi va qayta yuborishi mumkin.",
+    "confirmNone": "{{name}} ×{{count}}: kelmaganini (yoki yetkazib berishda yo'qligini) tasdiqlang. Boshqaruvchi buni ko'radi va qayta yuborishi mumkin.",
     "extraBtn": "Yana keldi",
     "extraQtyLabel": "Yana qancha keldi?",
-    "extraHint": "Hozir omborga qo'shiladi; egasi buni ortiqcha kelgan deb ko'radi.",
+    "extraHint": "Hozir omborga qo'shiladi; boshqaruvchi buni ortiqcha kelgan deb ko'radi.",
     "reviveHint": "{{count}} tasi «Kelmadi» deb belgilangan edi — endi kelgan deb hisoblanadi; undan ko'pi ortiqcha bo'lib qo'shiladi."
   }
 }

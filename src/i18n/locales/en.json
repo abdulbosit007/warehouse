@@ -117,7 +117,7 @@
     "rows": "Rows",
     "prev": "Prev",
     "next": "Next",
-    "ownerOnly": "Owner access only.",
+    "ownerOnly": "Manager access only.",
     "showingRange": "Showing {{from}}–{{to}} of {{total}}",
     "authError": "Auth error",
     "signInExpired": "Your sign-in has expired. Please reload the page.",
@@ -237,12 +237,12 @@
       "branch": "Branch"
     },
     "tabs": {
-      "ownerAudits": "Owner Audits",
+      "ownerAudits": "Manager Audits",
       "userDetected": "User-detected"
     },
     "empty": {
       "noUserCorrections": "No user corrections for this location",
-      "noOwnerAudits": "No owner audits for this location"
+      "noOwnerAudits": "No manager audits for this location"
     },
     "status": {
       "pending": "Pending",
@@ -493,7 +493,7 @@
       "pending": "Pending"
     },
     "roles": {
-      "owner": "Owner",
+      "owner": "Manager",
       "warehouse": "Warehouse",
       "branch": "Branch",
       "allLocations": "All Locations"
@@ -837,11 +837,11 @@
         "pickProductFirst": "Choose a product first.",
         "systemQtyLoading": "System quantity is still loading. Please wait.",
         "nonNegativeQty": "Enter a non-negative physical quantity.",
-        "alreadyPending": "There is already a pending correction for this product in this branch. Wait for owner decision.",
+        "alreadyPending": "There is already a pending correction for this product in this branch. Wait for manager decision.",
         "sendFailed": "Failed to send correction request."
       },
       "messages": {
-        "sentToOwner": "Correction request sent to owner!"
+        "sentToOwner": "Correction request sent to manager!"
       },
       "form": {
         "title": "Report Stock Discrepancy",
@@ -905,7 +905,7 @@
     "actions": {
       "refresh": "Refresh",
       "back": "Back to Audits",
-      "submit": "Submit Audit to Owner",
+      "submit": "Submit Audit to Manager",
       "submitting": "Submitting...",
       "undo": "Undo",
       "save": "Save",
@@ -944,13 +944,13 @@
     },
     "empty": {
       "noActiveAudit": "No Active Audit",
-      "waitForOwner": "Wait for the owner to start an inventory audit session",
+      "waitForOwner": "Wait for the manager to start an inventory audit session",
       "noAudits": "No audits submitted yet",
       "noProducts": "No products match your filters"
     },
     "messages": {
       "submittedTitle": "Audit Submitted Successfully!",
-      "submittedText": "Your audit responses have been recorded. The owner will review the results."
+      "submittedText": "Your audit responses have been recorded. The manager will review the results."
     },
     "modal": {
       "audit": "Audit",
@@ -1625,14 +1625,14 @@
       "yourAudits": "Your Audits"
     },
     "submit": {
-      "submitToOwner": "Submit Audit to Owner",
+      "submitToOwner": "Submit Audit to Manager",
       "submitting": "Submitting...",
       "successTitle": "Audit Submitted Successfully!",
-      "successDesc": "Your audit responses have been recorded. The owner will review the results."
+      "successDesc": "Your audit responses have been recorded. The manager will review the results."
     },
     "empty": {
       "title": "No Audits Yet",
-      "desc": "Wait for the owner to start an inventory audit session",
+      "desc": "Wait for the manager to start an inventory audit session",
       "noMatch": "No products match your filters"
     },
     "modal": {
@@ -1719,7 +1719,7 @@
   "warehouseOwnerRequests": {
     "page": {
       "title": "Incoming Batches",
-      "subtitle": "{{count}} batches from owner"
+      "subtitle": "{{count}} batches from manager"
     },
     "loading": "Loading...",
     "actions": {
@@ -1741,7 +1741,7 @@
     },
     "empty": {
       "title": "No batches to review",
-      "subtitle": "Batches from owner will appear here"
+      "subtitle": "Batches from manager will appear here"
     },
     "table": {
       "date": "Date",
@@ -1827,11 +1827,11 @@
       "chooseProduct": "Choose a product first.",
       "systemQtyLoading": "System quantity is still loading. Please wait.",
       "nonNegativeQty": "Enter a non-negative physical quantity.",
-      "alreadyPending": "There is already a pending correction for this product. Wait for owner decision.",
+      "alreadyPending": "There is already a pending correction for this product. Wait for manager decision.",
       "sendFailed": "Failed to send correction request."
     },
     "success": {
-      "sentToOwner": "Correction request sent to owner!"
+      "sentToOwner": "Correction request sent to manager!"
     },
     "authError": "Auth error: {{error}}",
     "onlyWarehouse": "Only warehouse users can access this page."
@@ -1861,7 +1861,7 @@
       "notAssigned": "Not assigned"
     },
     "roles": {
-      "owner": "Owner",
+      "owner": "Manager",
       "warehouse": "Warehouse",
       "branch": "Branch"
     }
@@ -2127,7 +2127,7 @@
       "return": "Return",
       "loan": "Loan"
     },
-    "unauthorized": "Unauthorized. Owner access only."
+    "unauthorized": "Unauthorized. Manager access only."
   },
   "ownerBranchRequests": {
     "title": "Global Inter-Branch Requests",
@@ -2429,7 +2429,7 @@
   "incomingParts": {
     "arrivedLabel": "How many arrived?",
     "restNote": "The other {{count}} will wait as a new line until they arrive.",
-    "extraNote": "{{count}} more than sent — all go into stock, the owner will see it.",
+    "extraNote": "{{count}} more than sent — all go into stock, the manager will see it.",
     "notArrived": "Did not arrive",
     "moreThanSent": "+{{count}} more than sent",
     "statusFull": "Fully arrived",
@@ -2441,10 +2441,10 @@
     "lineWaiting": "Waiting",
     "review": "Review",
     "confirmRest": "{{arrived}} of {{sent}} already arrived. Confirm that the remaining {{count}} will not come — the product will be marked “{{reason}}”.",
-    "confirmNone": "{{name}} ×{{count}}: confirm it did not come (or is not in this delivery). The owner will see it and can send it again.",
+    "confirmNone": "{{name}} ×{{count}}: confirm it did not come (or is not in this delivery). The manager will see it and can send it again.",
     "extraBtn": "More arrived",
     "extraQtyLabel": "How many more arrived?",
-    "extraHint": "They go into stock now; the owner will see them as more than sent.",
+    "extraHint": "They go into stock now; the manager will see them as more than sent.",
     "reviveHint": "{{count}} were marked “did not arrive” — they now count as arrived; anything above goes in as extra."
   }
 }

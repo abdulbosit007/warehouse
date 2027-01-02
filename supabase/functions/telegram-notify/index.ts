@@ -15,7 +15,7 @@ type Lang = "uz" | "uzc" | "ru" | "en";
 const T: Record<Lang, Record<string, string>> = {
   uz: {
     request: "📦 Yangi so‘rov", sale: "🛒 Yangi sotuv so‘rovi", loan: "🤝 Yangi qarz so‘rovi",
-    transfer: "🔁 Yangi o‘tkazma", incoming: "📥 Yangi kirim (egasidan)",
+    transfer: "🔁 Yangi o‘tkazma", incoming: "📥 Yangi kirim (boshqaruvchidan)",
     from: "Kimdan", to: "Kimga", borrower: "Qarz oluvchi", origin: "Manba", items: "Mahsulotlar",
     more: "va yana {n} ta", open: "Ilovada ochish",
     correction: "📝 Yangi tuzatish so‘rovi", place: "Joy", requestedBy: "So‘radi", product: "Mahsulot",
@@ -23,7 +23,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   uzc: {
     request: "📦 Янги сўров", sale: "🛒 Янги сотув сўрови", loan: "🤝 Янги қарз сўрови",
-    transfer: "🔁 Янги ўтказма", incoming: "📥 Янги кирим (эгасидан)",
+    transfer: "🔁 Янги ўтказма", incoming: "📥 Янги кирим (бошқарувчидан)",
     from: "Кимдан", to: "Кимга", borrower: "Қарз олувчи", origin: "Манба", items: "Маҳсулотлар",
     more: "ва яна {n} та", open: "Иловада очиш",
     correction: "📝 Янги тузатиш сўрови", place: "Жой", requestedBy: "Сўради", product: "Маҳсулот",
@@ -31,7 +31,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   ru: {
     request: "📦 Новый запрос", sale: "🛒 Новый запрос на продажу", loan: "🤝 Новый запрос в долг",
-    transfer: "🔁 Новое перемещение", incoming: "📥 Новый приход (от владельца)",
+    transfer: "🔁 Новое перемещение", incoming: "📥 Новый приход (от менеджера)",
     from: "От", to: "Кому", borrower: "Должник", origin: "Источник", items: "Товары",
     more: "и ещё {n}", open: "Открыть в приложении",
     correction: "📝 Новый запрос на исправление", place: "Место", requestedBy: "Запросил", product: "Товар",
@@ -39,7 +39,7 @@ const T: Record<Lang, Record<string, string>> = {
   },
   en: {
     request: "📦 New request", sale: "🛒 New sale request", loan: "🤝 New loan request",
-    transfer: "🔁 New transfer", incoming: "📥 New incoming goods (from the owner)",
+    transfer: "🔁 New transfer", incoming: "📥 New incoming goods (from the manager)",
     from: "From", to: "For", borrower: "Borrower", origin: "Origin", items: "Items",
     more: "and {n} more", open: "Open in the app",
     correction: "📝 New stock correction request", place: "Location", requestedBy: "Requested by", product: "Product",
